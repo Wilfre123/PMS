@@ -1,0 +1,17 @@
+{
+    "name": "myname/uikit-project",
+    "autoload": {
+        "psr-4": {
+            "Myname\\UikitProject\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Moscoso1",
+            "email": "parkwilfrem@gmail.com"
+        }
+    ],
+    "require": {
+        "matthiasmullie/minify": "^1.3"
+    }
+}

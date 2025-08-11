@@ -1,0 +1,121 @@
+(function () {
+    const sidebar = document.getElementById('sidebar');
+    const mainContent = document.getElementById('mainContent');
+    const topbarToggle = document.getElementById('topbarToggle');
+    const overlay = document.getElementById('overlay');
+    const pageContent = document.getElementById('pageContent');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+
+    if (!sidebar || !mainContent || !topbarToggle || !overlay || !pageContent) {
+        console.warn("Sidebar script couldn't find one or more required elements. Aborting.");
+        return;
+    }
+
+    let isSidebarOpen = true;
+    let currentCharts = [];
+
+    function toggleSidebar() {
+        isSidebarOpen = !isSidebarOpen;
+        sidebar.classList.toggle('closed', !isSidebarOpen);
+        mainContent.classList.toggle('sidebar-closed', !isSidebarOpen);
+        topbarToggle.classList.toggle('sidebar-open', isSidebarOpen);
+        overlay.classList.toggle('active', isSidebarOpen && window.innerWidth <= 1024);
+    }
+
+    function closeSidebar() {
+        if (window.innerWidth <= 1024 && isSidebarOpen) toggleSidebar();
+    }
+
+    function checkScreenSize() {
+        const isMobile = window.innerWidth <= 1024;
+        isSidebarOpen = !isMobile;
+        sidebar.classList.toggle('closed', isMobile);
+        mainContent.classList.toggle('sidebar-closed', isMobile);
+        topbarToggle.classList.toggle('sidebar-open', !isMobile);
+        overlay.classList.remove('active');
+    }
+
+    let resizeTimeout;
+    window.addEventListener('resize', () => {
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(checkScreenSize, 150);
+    });
+
+    function destroyCharts() {
+        currentCharts.forEach(chart => chart.destroy());
+        currentCharts = [];
+    }
+
+    function initializeCharts() {
+        const barChartEl = document.getElementById('barChart');
+        if (barChartEl && typeof Chart !== 'undefined') {
+            const barChart = new Chart(barChartEl.getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                    datasets: [{
+                        label: 'Sales ($)',
+                        data: [1850, 2200, 1950, 2400, 2600, 2850, 3100, 2950, 3300, 3500, 3800, 4200],
+                        backgroundColor: 'rgba(99, 102, 241, 0.2)',
+                        borderColor: 'rgba(99, 102, 241, 1)',
+                        borderWidth: 2,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            currentCharts.push(barChart);
+        }
+
+        const pieChartEl = document.getElementById('pieChart');
+        if (pieChartEl && typeof Chart !== 'undefined') {
+            const pieChart = new Chart(pieChartEl.getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['Electronics', 'Clothing', 'Home Goods', 'Accessories', 'Other'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            'rgba(99, 102, 241, 0.8)',
+                            'rgba(139, 92, 246, 0.8)',
+                            'rgba(168, 85, 247, 0.8)',
+                            'rgba(199, 102, 255, 0.8)',
+                            'rgba(224, 158, 255, 0.8)'
+                        ],
+                        borderWidth: 1,
+                        borderColor: 'white'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            currentCharts.push(pieChart);
+        }
+    }
+
+    document.querySelectorAll('.nav-item').forEach(item => {
+        item.addEventListener('click', e => {
+            e.preventDefault();
+            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+            item.classList.add('active');
+            closeSidebar();
+        });
+    });
+
+    topbarToggle.addEventListener('click', toggleSidebar);
+    overlay.addEventListener('click', closeSidebar);
+
+    window.addEventListener('load', () => {
+        checkScreenSize();
+        initializeCharts();
+        const defaultItem = document.querySelector('.nav-item[data-page="dashboard"]');
+        if (defaultItem) {
+            defaultItem.classList.add('active');
+        }
+    });
+})();

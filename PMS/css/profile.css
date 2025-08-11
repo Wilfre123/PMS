@@ -1,0 +1,756 @@
+
+/* Container */
+.profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    min-height: 600px;
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 30px;
+   
+}
+
+/* Profile Section Container */
+.profile-section {
+    position: relative;
+}
+
+/* Profile Card */
+.profile-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f0;
+    width: 100%;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Right Container - Bio and Income */
+.profile-info-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bio-card, .income-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f0;
+    padding: 25px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.bio-card::before, .income-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: left 0.5s ease;
+}
+
+.bio-card:hover, .income-card:hover {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+    transform: translateY(-8px) scale(1.02);
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.bio-card:hover::before, .income-card:hover::before {
+    left: 100%;
+}
+
+.bio-header, .income-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.bio-card:hover .bio-header, .income-card:hover .income-header {
+    transform: translateX(5px);
+}
+
+.bio-icon, .income-icon {
+    width: 45px;
+    height: 45px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(168, 85, 247, 0.1) 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bio-card:hover .bio-icon, .income-card:hover .income-icon {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 50%, rgba(168, 85, 247, 0.2) 100%);
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.2);
+}
+
+.bio-icon i, .income-icon i {
+    color: #6366f1;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.bio-card:hover .bio-icon i, .income-card:hover .income-icon i {
+    color: #8b5cf6;
+    transform: scale(1.1);
+}
+
+.bio-title, .income-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+.bio-card:hover .bio-title, .income-card:hover .income-title {
+    color: #6366f1;
+}
+
+.bio-content {
+    color: #666;
+    line-height: 1.6;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.bio-card:hover .bio-content {
+    color: #555;
+}
+
+.income-amount {
+    font-size: 32px;
+    font-weight: 700;
+    color: #10b981;
+    margin-bottom: 5px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.4s ease;
+}
+
+.income-card:hover .income-amount {
+    transform: scale(1.05);
+    text-shadow: 0 2px 10px rgba(16, 185, 129, 0.2);
+}
+
+.income-label {
+    color: #888;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.income-card:hover .income-label {
+    color: #666;
+}
+
+.income-details {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #f0f0f0;
+    transition: all 0.3s ease;
+}
+
+.income-card:hover .income-details {
+    border-top-color: rgba(139, 92, 246, 0.2);
+}
+
+.income-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+    border-radius: 8px;
+}
+
+.income-item:hover {
+    background: rgba(99, 102, 241, 0.05);
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.income-source {
+    color: #666;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.income-item:hover .income-source {
+    color: #555;
+}
+
+.income-value {
+    color: #333;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.income-item:hover .income-value {
+    color: #6366f1;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f0f0f0;
+    margin-right: 20px;
+    transition: all 0.3s ease;
+}
+
+.profile-info h2 {
+    font-size: 22px;
+    color: #333;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.profile-info p {
+    color: #666;
+    font-size: 14px;
+}
+
+.edit-btn {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    color: white;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    font-size: 16px;
+}
+
+.edit-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+}
+
+.profile-details {
+    margin-top: 30px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 15px;
+    border-radius: 12px;
+    background: #fafafa;
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+    background: #f0f0f0;
+    transform: translateX(5px);
+}
+
+.detail-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(139, 92, 246, 0.1) 50%, rgba(168, 85, 247, 0.1) 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover .detail-icon {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 50%, rgba(168, 85, 247, 0.2) 100%);
+    transform: scale(1.1);
+}
+
+.detail-icon i {
+    color: #6366f1;
+    font-size: 16px;
+    transition: color 0.3s ease;
+}
+
+.detail-item:hover .detail-icon i {
+    color: #8b5cf6;
+}
+
+.detail-content h4 {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.detail-content p {
+    font-size: 15px;
+    color: #333;
+    font-weight: 500;
+}
+
+/* Edit Form */
+.edit-form {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f0f0f0;
+    width: 100%;
+    padding: 30px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: none; /* Changed from transform/opacity to display none */
+    z-index: 10;
+}
+
+/* Remove slide-out/slide-in classes since we're using display none/block */
+
+.form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+.form-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+}
+
+.back-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #666;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+}
+
+.back-btn:hover {
+    background: #e0e0e0;
+    color: #333;
+    transform: scale(1.1);
+}
+
+/* Form Steps */
+.form-step {
+    display: none;
+    animation: fadeIn 0.4s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.form-step.active {
+    display: block;
+}
+
+.step-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.step-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    transition: all 0.4s ease;
+    position: relative;
+}
+
+.step-dot.active {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    transform: scale(1.2);
+}
+
+.step-dot.active::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.2);
+    top: -4px;
+    left: -4px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.7; }
+    70% { transform: scale(1.2); opacity: 0.3; }
+    100% { transform: scale(1); opacity: 0.7; }
+}
+
+/* Form Elements */
+.avatar-upload {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.avatar-preview {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #f0f0f0;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.avatar-preview:hover {
+    border-color: #8b5cf6;
+    transform: scale(1.05);
+}
+
+.upload-btn {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.upload-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #555;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.form-input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f0f0f0;
+    border-radius: 12px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #fafafa;
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: #8b5cf6;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.1);
+}
+
+select.form-input {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 15px center;
+    background-size: 18px;
+    cursor: pointer;
+}
+
+/* Navigation Buttons */
+.form-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 30px;
+    gap: 15px;
+}
+
+.nav-btn {
+    flex: 1;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.5s ease;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.btn-prev {
+    background: #f5f5f5;
+    color: #666;
+}
+
+.btn-prev:hover:not(:disabled) {
+    background: #e0e0e0;
+    color: #333;
+    transform: translateY(-2px);
+}
+
+.btn-prev:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-next, .btn-submit {
+    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+    color: white;
+}
+
+.btn-next:hover, .btn-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+}
+
+input[type="file"] {
+    display: none;
+}
+
+/* Success Message */
+.success-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(16, 185, 129, 0.3);
+    transform: translateX(400px);
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 1000;
+    font-weight: 500;
+}
+
+.success-message.show {
+    transform: translateX(0);
+    opacity: 1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        max-width: 100%;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 15px;
+    }
+    
+    .profile-info-container {
+        order: -1;
+    }
+    
+    .bio-card, .income-card {
+        padding: 20px;
+    }
+    
+    .profile-card, .edit-form {
+        padding: 20px;
+        border-radius: 12px;
+    }
+    
+    .profile-avatar, .avatar-preview {
+        width: 70px;
+        height: 70px;
+    }
+    
+    .avatar-preview {
+        width: 90px;
+        height: 90px;
+    }
+    
+    .profile-header {
+        margin-bottom: 20px;
+    }
+    
+    .profile-info h2, .form-title {
+        font-size: 20px;
+    }
+    
+    .detail-item {
+        padding: 12px;
+        margin-bottom: 15px;
+    }
+    
+    .detail-icon {
+        width: 35px;
+        height: 35px;
+        margin-right: 12px;
+    }
+    
+    .detail-icon i {
+        font-size: 14px;
+    }
+    
+    .edit-btn, .back-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    .form-input {
+        padding: 12px;
+        font-size: 14px;
+    }
+    
+    .nav-btn {
+        padding: 12px 20px;
+        font-size: 13px;
+    }
+    
+    .form-nav {
+        gap: 10px;
+    }
+    
+    .income-amount {
+        font-size: 28px;
+    }
+    
+    .bio-title, .income-title {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-container {
+        padding: 10px;
+    }
+    
+    .profile-card, .edit-form, .bio-card, .income-card {
+        padding: 15px;
+    }
+    
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .profile-avatar {
+        margin-right: 0;
+    }
+    
+    .edit-btn {
+        position: relative;
+        top: 0;
+        right: 0;
+        margin-top: 15px;
+    }
+    
+    .detail-item {
+        padding: 10px;
+    }
+    
+    .form-nav {
+        flex-direction: column;
+    }
+    
+    .nav-btn {
+        padding: 15px;
+    }
+    
+    .success-message {
+        right: 10px;
+        left: 10px;
+        transform: translateY(-100px);
+    }
+    
+    .success-message.show {
+        transform: translateY(0);
+    }
+    
+    .income-amount {
+        font-size: 24px;
+    }
+    
+    .bio-header, .income-header {
+        margin-bottom: 15px;
+    }
+    
+    .bio-icon, .income-icon {
+        width: 40px;
+        height: 40px;
+        margin-right: 12px;
+    }
+    
+    .bio-icon i, .income-icon i {
+        font-size: 16px;
+    }
+}
+
+/* Prevent zooming */
+@viewport {
+    width: device-width;
+    zoom: 1.0;
+    min-zoom: 1.0;
+    max-zoom: 1.0;
+    user-zoom: fixed;
+}

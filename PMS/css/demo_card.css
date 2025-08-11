@@ -1,0 +1,44 @@
+            @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');
+            /* title css */ 
+
+              .demo-card {
+                background: white;
+              width: 100%;
+                border-radius: 8px;
+                display: inline-block; /* No fixed width */
+              }
+              
+              .demo-title {
+                font-family: 'Inter', sans-serif;
+                font-size: 24px;
+                 font-weight: 600;
+                margin: 0;
+                background: linear-gradient(135deg, #6366f1, #a855f7);
+                -webkit-background-clip: text;
+                background-clip: text;
+                -webkit-text-fill-color: transparent;
+                transition: all 0.3s ease-out; /* Smooth text transition */
+              }
+              
+              .demo-title:hover {
+                letter-spacing: 0.5px; /* Subtle hover effect */
+              }
+              
+              .demo-text {
+                font-family: sans-serif;
+                color: #555;
+                margin: 0.5rem 0 0 0;
+                transition: transform 0.3s ease-out;
+              }
+              
+              .demo-text:hover {
+                transform: translateX(4px); /* Slide right on hover */
+                color: #6366f1;
+              }
+
+
+
+
+/* chart css */
+
+  
